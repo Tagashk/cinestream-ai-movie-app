@@ -1,0 +1,8 @@
+.main-wrapper{
+   padding-left: 2%; 
+   background-color: black;
+}
+.error {
+  color: #e5e5e5;
+  padding: 40px 0;
+}

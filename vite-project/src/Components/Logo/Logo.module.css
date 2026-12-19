@@ -1,0 +1,15 @@
+.logo {
+  color: #e50914;
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: 1px;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* No link underline/color when the logo is wrapped in a link */
+:global(a):has(> .logo),
+:global(a):has(> .logo):hover {
+  text-decoration: none;
+}
