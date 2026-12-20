@@ -49,10 +49,9 @@ Both deploy from GitHub and redeploy on every push to `main`. No database is nee
    | Output directory | `dist` |
    | Entry file | **leave empty** |
 
-3. Environment variables (no trailing slash; redeploy after changing them):
+3. Environment variable (no trailing slash; redeploy after changing it). No API keys go in the frontend:
 
    ```
-   VITE_TMDB_API_KEY=your-tmdb-key
    VITE_API_BASE_URL=https://api-movies.tagashk.de/api
    ```
 
@@ -67,6 +66,6 @@ Both deploy from GitHub and redeploy on every push to `main`. No database is nee
 | `/api/health` doesn't load | Check the backend's deployment log in hPanel; the server stops at start if `GEMINI_API_KEY` or `TMDB_API_KEY` is missing. |
 | Browser shows a CORS error | `CORS_ORIGIN` must be exactly `https://movies.tagashk.de` (no trailing slash). |
 | Ask AI says "Can't reach the AI server" | `VITE_API_BASE_URL` is wrong; fix it and redeploy the frontend. |
-| Movie rows are empty | `VITE_TMDB_API_KEY` is missing in the frontend; add it and redeploy. |
+| Movie rows are empty | Open `https://api-movies.tagashk.de/api/movies/trending`. If it fails, check `TMDB_API_KEY` in the backend; if it works, check `VITE_API_BASE_URL` in the frontend. |
 | Site shows 403 | The frontend has an **Entry file** set; clear it and redeploy. |
 | "The AI has reached its free usage limit" | The free Gemini quota is used up; it resets later. |

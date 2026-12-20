@@ -17,7 +17,7 @@ function Banner() {
     async function fetchBannerImage() {
       try {
         const request = await movieInstance.get(requests.fetchActionMovies);
-        const results = request.data?.results ?? [];
+        const results = request.data?.data ?? [];
         if (results.length) {
           setBannerImage(results[Math.floor(Math.random() * results.length)]);
         }

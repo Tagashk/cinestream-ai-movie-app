@@ -26,7 +26,7 @@ A Netflix-style movie browsing app built with React, with an **AI movie finder**
 2. The backend asks Gemini for 6 matching titles in a strict JSON format (title, year, movie/TV, reason).
 3. It looks each title up on TMDB to get the real poster, rating and genres, and returns the matches.
 
-The Gemini key stays on the server; it is never sent to the browser. Each visitor is limited to 15 AI searches per 10 minutes.
+The Gemini and TMDB keys stay on the server; they are never sent to the browser. The movie rows on the home page also come from the backend (`GET /api/movies/:category`), which caches each TMDB list for 10 minutes. Each visitor is limited to 15 AI searches per 10 minutes.
 
 ## Run it locally
 
@@ -45,7 +45,7 @@ npm run dev               # http://localhost:4001
 
 ```bash
 cd vite-project
-cp .env.example .env      # add your TMDB key; VITE_API_BASE_URL points to the backend
+cp .env.example .env      # VITE_API_BASE_URL points to the backend (no keys needed)
 npm install
 npm run dev               # http://localhost:5173
 ```
@@ -55,6 +55,7 @@ npm run dev               # http://localhost:5173
 | Method | Route | Description |
 |---|---|---|
 | GET | `/api/health` | Health check |
+| GET | `/api/movies/:category` | Movie row: `trending`, `originals`, `top-rated`, `action`, `comedy`, `horror`, `romance`, `documentaries` |
 | POST | `/api/ai/recommend` | Body `{ "prompt": "..." }`, returns `{ success, data: [movies] }` |
 
 ## Build and deploy
@@ -63,5 +64,5 @@ npm run dev               # http://localhost:5173
 npm run build             # frontend: the finished site is in dist/
 ```
 
-- **Frontend** (e.g. Vercel or Netlify): set `VITE_TMDB_API_KEY` and `VITE_API_BASE_URL` (your backend URL + `/api`).
+- **Frontend** (e.g. Vercel or Netlify): set only `VITE_API_BASE_URL` (your backend URL + `/api`).
 - **Backend** (any Node.js host, e.g. Render): set `GEMINI_API_KEY`, `TMDB_API_KEY` and `CORS_ORIGIN` (your frontend URL). Start command: `npm start`.

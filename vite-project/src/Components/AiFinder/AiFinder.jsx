@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Sparkles, X, Star, Search } from "lucide-react";
 import { genreNames } from "../../Utility/Genres";
+import { API_BASE_URL } from "../../Utility/MovieInstance";
 import styles from "./AiFinder.module.css";
 
 const IMAGE_BASE = "https://image.tmdb.org/t/p/w342";
-// The Express backend (see ../backend) keeps the Gemini key secret.
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:4001/api";
+// The Express backend (see ../backend) keeps the Gemini and TMDB keys secret.
 const EXAMPLES = [
   "A funny movie for family night",
   "Mind-bending sci-fi like Inception",

@@ -4,7 +4,7 @@ import SlideShow from "../SlideShow/SlideShow";
 import { movieInstance } from "../../Utility/MovieInstance";
 import requests from "../../Utility/RequestUrls";
 
-// Each row: its title on the page and the TMDB request that fills it.
+// Each row: its title on the page and the backend route that fills it.
 const ROWS = [
   { key: "trending", title: "Trending Now", url: requests.fetchTrending },
   { key: "originals", title: "Streaming Originals", url: requests.fetchNetflixOriginals },
@@ -30,7 +30,7 @@ function DisplayRow() {
       const next = {};
       results.forEach((result, index) => {
         if (result.status === "fulfilled") {
-          next[ROWS[index].key] = result.value.data?.results ?? [];
+          next[ROWS[index].key] = result.value.data?.data ?? [];
         } else {
           console.error(`Could not load ${ROWS[index].title}:`, result.reason?.message);
         }
