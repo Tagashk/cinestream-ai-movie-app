@@ -131,3 +131,16 @@ transform: scale(1.05);
 .tag{
   color: #ddd;  
 }
+/* Phones: fit each card to its slide instead of the fixed desktop size */
+@media (max-width: 600px) {
+  .movie-card-wrapper {
+    width: 100%;
+    height: auto;
+  }
+  .poster-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}

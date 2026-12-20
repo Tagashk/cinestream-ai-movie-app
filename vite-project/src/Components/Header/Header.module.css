@@ -288,4 +288,16 @@
         padding: 6px 12px;
         font-size: 13px;
     }
+    /* Let the text logo take its real width instead of overflowing a fixed box */
+    .logo{
+        width: auto;
+        font-size: 20px;
+    }
+    /* Hide the dropdown arrow next to the profile icon to save space */
+    .profile-button{
+        padding: 4px;
+    }
+    .profile-button > svg{
+        display: none;
+    }
 }

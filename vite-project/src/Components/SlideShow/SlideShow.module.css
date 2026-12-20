@@ -44,3 +44,18 @@
   opacity: 1;
   pointer-events: auto;
 }
+/* Phones: the posters are small, so let each row fit them instead of a fixed 265px */
+@media (max-width: 600px) {
+  .Row :global(.swiper) {
+    height: auto;
+    padding: 12px 36px;
+  }
+  .Row :global(.swiper-slide) {
+    height: auto;
+  }
+  /* People swipe on phones, so the arrows only get in the way */
+  .Row :global(.swiper-button-prev),
+  .Row :global(.swiper-button-next) {
+    display: none;
+  }
+}
