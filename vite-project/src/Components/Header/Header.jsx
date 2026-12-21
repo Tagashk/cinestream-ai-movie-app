@@ -78,6 +78,7 @@ useEffect(()=>{
               <input
                 type="text"
                 placeholder="movie title"
+                autoFocus
                 className={styles["search-input"]}
               />
             )}

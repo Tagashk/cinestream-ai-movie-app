@@ -300,4 +300,29 @@
     .profile-button > svg{
         display: none;
     }
+    /* Open the search box as a full-width bar under the header instead of
+       pushing it (and the profile button) off the right edge of the screen */
+    .search-container{
+        position: static;
+    }
+    .search-input{
+        position: absolute;
+        top: 100%;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        margin-top: 4px;
+        padding: 10px 14px;
+        font-size: 16px; /* 16px stops iPhones from zooming in when the box is tapped */
+        background-color: rgba(20, 20, 20, 0.95);
+    }
+}
+@media(max-width: 360px){
+    /* Very small phones: tighter spacing so the profile button stays on screen */
+    .right-side-section{
+        gap: 8px;
+    }
+    .ask-ai{
+        padding: 6px 10px;
+    }
 }

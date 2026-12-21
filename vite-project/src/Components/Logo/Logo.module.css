@@ -13,3 +13,16 @@
 :global(a):has(> .logo):hover {
   text-decoration: none;
 }
+
+/* Smaller logo on phones so Ask AI, search and the profile button all fit in the header */
+@media (max-width: 480px) {
+  .logo {
+    font-size: 20px;
+  }
+}
+@media (max-width: 360px) {
+  .logo {
+    font-size: 17px;
+    letter-spacing: 0.5px;
+  }
+}
